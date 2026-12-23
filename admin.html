@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MK Digital Labs | Enquiries</title>
+    <style>
+      body {
+        max-width: 1060px;
+        margin: 5vh auto;
+        padding: 0 5% 10vh;
+        background: #faf9f6;
+        color: #191917;
+        font: 16px/1.45 Arial;
+      }
+      h1 {
+        letter-spacing: -0.06em;
+        font-size: clamp(36px, 6vw, 72px);
+        margin: 22px 0;
+      }
+      header,
+      form,
+      .tools {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      header {
+        justify-content: space-between;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        padding: 11px 16px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      button {
+        background: #171713;
+        color: white;
+        cursor: pointer;
+        border: none;
+      }
+      article {
+        background: white;
+        padding: 24px;
+        border-radius: 16px;
+        margin-top: 20px;
+        border: 1px solid #ddd;
+        overflow-wrap: anywhere;
+      }
+      article p {
+        white-space: pre-wrap;
+      }
+      article button {
+        background: #ff5926;
+        color: black;
+      }
+      textarea {
+        width: 100%;
+        margin: 12px 0;
+      }
+      a {
+        color: inherit;
+      }
+      small {
+        display: block;
+        color: #555;
+        font-size: 14px;
+      }
+      h2 {
+        margin: 0;
+      }
+      #error {
+        color: #992500;
+      }
+      #stats {
+        font-size: 20px;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>MK Digital Labs</strong><a href="/">Studio website</a>
+    </header>
+    <h1>Project enquiries</h1>
+    <form id="login">
+      <input
+        required
+        type="password"
+        autocomplete="current-password"
+        placeholder="Admin token"
+        aria-label="Admin token"
+        id="secret"
+      /><button>Unlock dashboard</button>
+    </form>
+    <p id="error" role="alert"></p>
+    <main hidden id="board">
+      <p id="stats"></p>
+      <p id="providers"></p>
+      <div class="tools">
+        <input
+          id="search"
+          aria-label="Search enquiries"
+          placeholder="Name, email or service"
+        /><select id="filter" aria-label="Stage">
+          <option value="">All stages</option></select
+        ><button id="refresh">Refresh</button
+        ><button onclick="location.reload()">Sign out</button>
+      </div>
+      <div id="list"></div>
+    </main>
+    <template id="card"
+      ><article>
+        <h2></h2>
+        <a></a>
+        <p></p>
+        <small></small>
+        <p class="booking"></p>
+        <label><input type="checkbox" /> Release booked time</label
+        ><textarea
+          placeholder="Internal notes"
+          aria-label="Internal notes"
+          maxlength="3000"
+        ></textarea>
+        <div class="tools">
+          <select aria-label="Lead stage"></select
+          ><button>Save changes</button><span role="status"></span>
+        </div></article
+    ></template>
+    <script>
+      const stages = ["New", "Contacted", "Proposal", "Won", "Lost"];
+      let token = "",
+        rows = [];
+      stages.forEach((s) => filter.add(new Option(s, s)));
+      async function api(path = "", data) {
+        const r = await fetch("/api/admin" + path, {
+          method: data ? "PATCH" : "GET",
+          headers: {
+            Authorization: "Bearer " + token,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        });
+        if (!r.ok)
+          throw Error(
+            r.status === 401
+              ? "Invalid admin token"
+              : "Request failed (" + r.status + ")",
+          );
+        return r.json();
+      }
+      async function load() {
+        try {
+          const d = await api();
+          rows = d.leads;
+          login.hidden = true;
+          board.hidden = false;
+          error.textContent = "";
+          stats.textContent =
+            rows.length +
+            " enquiries · " +
+            rows.filter((x) => x.stage === "New").length +
+            " new · " +
+            rows.filter((x) => Date.parse(x.slot) > Date.now()).length +
+            " upcoming calls";
+          providers.textContent =
+            "Configured integrations · " + (d.configured.join(", ") || "None");
+          draw();
+        } catch (e) {
+          error.textContent = e.message;
+        }
+      }
+      function draw() {
+        list.replaceChildren();
+        for (const x of rows) {
+          if (filter.value && x.stage !== filter.value) continue;
+          if (
+            ![x.name, x.email, x.service]
+              .join(" ")
+              .toLowerCase()
+              .includes(search.value.toLowerCase())
+          )
+            continue;
+          const el = card.content.firstElementChild.cloneNode(true),
+            q = (s) => el.querySelector(s);
+          q("h2").textContent = x.name + " · " + x.service;
+          q("a").textContent = x.email;
+          q("a").href = "mailto:" + encodeURIComponent(x.email);
+          q("p").textContent = x.notes;
+          q("small").textContent =
+            "#" +
+            x.id +
+            " · " +
+            new Date(x.created).toLocaleString() +
+            " · " +
+            Object.entries(x.jobs || {})
+              .map(([k, v]) => k + " " + v)
+              .join(" · ");
+          q(".booking").textContent = x.slot
+            ? "Call · " + new Date(x.slot).toLocaleString()
+            : "";
+          q("label").hidden = !x.slot;
+          q("textarea").value = x.memo;
+          stages.forEach((s) =>
+            q("select").add(new Option(s, s, false, s === x.stage)),
+          );
+          q("button").onclick = async () => {
+            const cancel = q("input").checked;
+            if (
+              cancel &&
+              !confirm("Release this slot? Notify the client separately.")
+            )
+              return;
+            try {
+              await api("/" + x.id, {
+                stage: q("select").value,
+                memo: q("textarea").value,
+                cancel,
+              });
+              await load();
+            } catch (e) {
+              q("span").textContent = e.message;
+            }
+          };
+          list.append(el);
+        }
+        if (!list.children.length) list.textContent = "No matching enquiries.";
+      }
+      login.onsubmit = (e) => {
+        e.preventDefault();
+        token = secret.value;
+        secret.value = "";
+        load();
+      };
+      search.oninput = filter.onchange = draw;
+      refresh.onclick = load;
+    </script>
+  </body>
+</html>

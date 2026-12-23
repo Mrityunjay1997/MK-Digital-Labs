@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!main.py
+!public
+!public/**
+!admin.html
