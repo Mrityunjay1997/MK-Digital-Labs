@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS leads (
+ id INTEGER PRIMARY KEY,
+ reference TEXT NOT NULL UNIQUE,
+ created TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+ name TEXT NOT NULL, email TEXT NOT NULL, service TEXT NOT NULL, notes TEXT NOT NULL,
+ stage TEXT NOT NULL DEFAULT 'New', memo TEXT NOT NULL DEFAULT '',
+ pilot TEXT NOT NULL DEFAULT ''
+);

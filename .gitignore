@@ -4,3 +4,8 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 node_modules/
+dist/
+.netlify/
+.wrangler/
+.dev.vars*
+free/wrangler.json

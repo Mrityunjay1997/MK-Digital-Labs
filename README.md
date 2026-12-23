@@ -36,3 +36,7 @@ Check /healthz, /robots.txt, /sitemap.xml, the canonical URL and Organization ma
 Use Python 3.12 with pip install -r requirements.txt. Set TEST_DATABASE_URL to a disposable PostgreSQL database with schema creation permission and run python -m unittest -v. The test creates and drops a unique test schema. Provider requests are mocked. To run the app natively export DATABASE_URL, PUBLIC_URL and a random ADMIN_TOKEN of at least 32 characters, then run uvicorn main:app --port 8080.
 
 For DOM interaction tests use Node 24 and run npm install --no-save --package-lock=false jsdom@31 then node test_ui.cjs. These tests stub the API and dialog methods. They do not test actual provider delivery or CSS layout.
+
+## Phase 3
+
+See [Netlify and Cloudflare launch instructions](free/README.md) for the free-tier site, optional CRM sync, Calendly and search setup.
