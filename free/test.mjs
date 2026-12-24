@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import worker from "./worker.mjs";
-import event from "../netlify/functions/enquiries.mjs";
+import event from "./enquiries.mjs";
 const { JSDOM } = createRequire(import.meta.url)("jsdom");
 const build = (vars = {}) =>
   execFileSync(process.execPath, ["free/build.mjs"], {

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import handler from "../netlify/functions/enquiries.mjs";
+import handler from "./enquiries.mjs";
 const data = {
   person: "Visitor",
   email: "visitor@example.com",
@@ -65,4 +65,17 @@ test("CRM still receives the enquiry if Resend fails and vice versa", async () =
     );
     assert.equal(seen.length, 2);
   }
+});
+
+test("Netlify submission-created uses payload.data and ignores other forms", async () => {
+  const {handler: deliver} = await import("../netlify/functions/submission-created.mjs");
+  delete process.env.WORKER_URL;
+  let sent = 0;
+  globalThis.fetch = async () => { sent++; return new Response("{}"); };
+  for (const form_name of ["other","project"]) {
+    const body = JSON.stringify({payload:{form_name, data}});
+    const response = await deliver({body});
+    assert.equal(response.statusCode,form_name==="project"?200:204);
+  }
+  assert.equal(sent,1);
 });
