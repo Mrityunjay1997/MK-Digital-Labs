@@ -6,7 +6,7 @@
     <title>MK Digital Labs | Website Design & Development</title>
     <meta
       name="description"
-      content="Independent web design and development studio in Noida, India. Explore website concepts and request a quote for a business website, online store or custom app."
+      content="Independent web design and development studio in Noida, India. Explore interactive demos of websites, machine learning, analytics, chatbots and workflow automation."
     />
     <style>
       * {
@@ -360,7 +360,7 @@
           width: 46px;
         }
       }
-      @media (max-width: 700px) {
+      @media (max-width: 810px) {
         header {
           height: 72px;
           gap: 12px;
@@ -464,6 +464,47 @@
       #ask {
         padding: 11px 17px;
       }
+      #automation { scroll-margin-top: 16px }
+      #automation .lab-intro { max-width: 65ch; margin: 16px 0 32px }
+      .lab-layout { display:grid;grid-template-columns:minmax(245px, 1fr) 2fr;gap:clamp(20px,4vw,64px);align-items:start }
+      .lab-menu button { width:100%;text-align:left;padding:16px 14px;border-bottom:1px solid #d8d7d2;letter-spacing:-.04em;font-size:clamp(19px,1.6vw,24px);line-height:1.25 }
+      .lab-menu button:hover { background:#efeee9 }
+      .lab-menu small { display:block;font-size:14px;color:#626259;letter-spacing:0;margin-top:5px }
+      .lab-menu [aria-pressed=true] { background:#ffe3d6;border-color:transparent;border-radius:12px;box-shadow:inset 4px 0 #ff5926 }
+      .lab-note { margin:20px 0 0;font-size:14px }
+      .lab-panel { min-width:0;background:#191a17;color:#faf9f6;border-radius:24px;padding:clamp(20px,3.3vw,50px);overflow-wrap:anywhere }
+      .lab-kicker { font:13px monospace;text-transform:uppercase;letter-spacing:1.4px;display:flex;align-items:center;gap:9px }
+      .lab-kicker span { font:26px Arial;color:#ff6634 }
+      .lab-panel h3 { font-size:clamp(26px,2.5vw,38px);line-height:1.13;letter-spacing:-.045em;margin:14px 0 10px;font-weight:500 }
+      .lab-panel p { color:#d0d1c9;font-size:16px;max-width:none;margin:8px 0 16px }
+      .lab-panel small { color:#c6c8c0;font-size:14px }
+      #lab-stage { margin-bottom:24px }
+      .lab-panel select { padding-right:34px }
+      .lab-panel .lab-controls { display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:14px 0 }
+      .lab-controls label,.lab-controls input { min-width:0;flex:1 1 155px;margin:0 }
+      .lab-panel .outline { border-color:#878980;padding:9px 17px }
+      .lab-panel .outline:hover { background:#393a36 }
+      .lab-panel :focus-visible { outline:3px solid #ff915f;outline-offset:3px }
+      .lab-panel .lab-result { padding:16px 18px;border-radius:14px;background:#292b27;margin-top:15px;line-height:1.55 }
+      .lab-result strong { color:#ff9269;font-weight:600 }
+      .lab-result svg { width:100%;height:auto;display:block;margin:10px 0 }
+      .lab-number { font-size:clamp(30px,3vw,50px);letter-spacing:-.05em;line-height:1.15 }
+      .lab-bar { height:9px;background:#444741;border-radius:8px;margin:6px 0 14px }
+      .lab-bar div { background:#ff7344;height:100%;border-radius:8px }
+      .lab-thread { max-height:230px;overflow:auto;overflow-wrap:anywhere }
+      .lab-thread div { width:fit-content;max-width:92%;margin:8px 0;background:#32342e;padding:10px 14px;border-radius:14px 14px 14px 2px }
+      .lab-thread div.user { background:#ffe3d6;color:#191a17;margin-left:auto;border-radius:14px 14px 2px 14px }
+      .lab-panel ol { padding-left:22px;margin-bottom:0 }
+      .lab-panel li { margin:6px 0 }
+      .lab-panel li::marker { color:#ff9269 }
+      @media(max-width:970px) { nav { gap:18px } }
+      @media(max-width:800px) {
+        .lab-layout {grid-template-columns:1fr}
+        .lab-menu {display:flex;flex-wrap:wrap;gap:7px}
+        .lab-menu button {width:auto;flex:1 1 130px;font-size:17px;border:1px solid #d8d7d2;border-radius:12px;padding:11px}
+        .lab-menu small {font-size:13px}
+        .lab-note {margin-top:12px}
+      }
     </style>
   </head>
   <body>
@@ -476,7 +517,7 @@
         >Digital Labs</a
       >
       <nav>
-        <a href="#work">Work</a><a href="#services">Services</a
+        <a href="#work">Work</a><a href="#automation">AI &amp; automation</a><a href="#services">Services</a
         ><a href="#about">About</a>
       </nav>
       <button class="btn" data-start>Start a project</button
@@ -492,8 +533,7 @@
             Websites that<br /><em>stand out<i>.</i></em>
           </h1>
           <p>
-            We design and build custom websites, online stores and web apps for
-            businesses worldwide.
+            I build websites, online stores and web apps, and add AI tools and automation to existing sites.
           </p>
           <div class="actions">
             <button class="btn orange" data-start>Start a project</button
@@ -533,8 +573,29 @@
           style="margin-top: 24px"
           aria-expanded="false"
         >
-          Show all 12 demos
+          Show all 12 website demos
         </button>
+      </section>
+      <section id="automation" aria-labelledby="lab-title">
+        <h2 id="lab-title">AI &amp; automation<i>.</i></h2>
+        <p class="lab-intro">See what you could add to your existing website. Try a forecast, ask a store assistant a question or run a booking workflow.</p>
+        <div class="lab-layout">
+          <div>
+            <div class="lab-menu" role="group" aria-label="Choose an interactive demo">
+              <button aria-pressed="true">Sales forecast <small>Machine learning</small></button>
+              <button aria-pressed="false">Marketing insights <small>Data science</small></button>
+              <button aria-pressed="false">Store assistant <small>Support chatbot</small></button>
+              <button aria-pressed="false">Lead triage <small>Agent simulation</small></button>
+              <button aria-pressed="false">Booking workflow <small>Website automation</small></button>
+            </div>
+            <p class="lab-note">Independent studio concepts using sample data. Everything runs in your browser. No messages are sent or external accounts changed by these demos.</p>
+          </div>
+          <div class="lab-panel">
+            <div class="lab-kicker"><span>✳</span> Interactive demo</div>
+            <div id="lab-stage"></div>
+            <button class="btn orange" id="lab-enquire">Discuss this feature</button>
+          </div>
+        </div>
       </section>
       <section class="split" id="services">
         <div>
@@ -573,6 +634,11 @@
             <button class="link" data-start="Custom web app">
               Discuss an app
             </button>
+          </details>
+          <details>
+            <summary>AI &amp; website automation</summary>
+            <p>I can add a support chatbot, sales forecasts, reporting or approval workflows to your current website. I’ll review your platform and data access before quoting the build and any ongoing provider costs.</p>
+            <a class="link" href="#automation">Try the interactive demos</a>
           </details>
           <details>
             <summary>Website care</summary>
@@ -1184,12 +1250,152 @@
       more.onclick = () => {
         const open = more.getAttribute("aria-expanded") === "false";
         more.setAttribute("aria-expanded", open);
-        more.textContent = open ? "Show fewer demos" : "Show all 12 demos";
+        more.textContent = open ? "Show fewer demos" : "Show all 12 website demos";
         Array.from(grid.children)
           .slice(2)
           .forEach((b) => (b.hidden = !open));
         if (!open) document.getElementById("work").scrollIntoView();
       };
+    </script>
+    <script>
+      (() => {
+        const stage = document.getElementById('lab-stage');
+        const tabs = [...document.querySelectorAll('.lab-menu button')];
+        const find = s => stage.querySelector(s);
+        const select = (label, values) => '<label>'+label+'<select>'+values.map(v => '<option>'+v+'</option>').join('')+'</select></label>';
+        const action = label => '<button class="btn outline">'+label+'</button>';
+        const result = '<div class="lab-result" aria-live="polite"></div>';
+        const show = (title, copy, body) => {
+          stage.innerHTML = '<h3>'+title+'</h3><p>'+copy+'</p>'+body;
+        };
+
+        function forecast() {
+          const series = [[42,54,49,70,63,81,76,96],[86,81,90,78,72,79,68,62],[24,37,28,45,41,52,49,57]];
+          show('How much stock will I need?', 'Fit a linear regression to eight weeks of store orders. Change the product or planning horizon to see the estimate update.',
+            '<div class="lab-controls">'+select('Product',['Headphones','Speakers','Earbuds'])+select('Forecast',['Next week','Next 2 weeks','Next 4 weeks'])+'</div>'+result);
+          const [product, horizon] = stage.querySelectorAll('select');
+          function draw() {
+            const data = series[product.selectedIndex];
+            const n = [1,2,4][horizon.selectedIndex];
+            const avg = data.reduce((a,b)=>a+b)/8;
+            const slope = data.reduce((a,v,i)=>a+(i-3.5)*(v-avg),0)/42;
+            const future = Array.from({length:n},(_,i)=>Math.max(0,Math.round(avg+slope*(4.5+i))));
+            const total = future.reduce((a,b)=>a+b);
+            const all = data.concat(future);
+            const max = Math.ceil(Math.max(...all)/20)*20;
+            const x = i => 44+454*i/(all.length-1);
+            const y = v => 159-138*v/max;
+            const points = all.map((v,i)=>x(i)+','+y(v));
+            find('.lab-result').innerHTML = '<strong class="lab-number">'+total+'</strong> estimated orders'+
+              '<svg viewBox="0 0 532 192" role="img" aria-label="Weekly orders '+data.join(', ')+'. Predicted orders '+future.join(', ')+'">'+
+              [0,max/2,max].map(v=>'<path d="M44 '+y(v)+'H510" stroke="#494b44"/><text x="0" y="'+(y(v)+5)+'" fill="#d0d1c9" font-size="16">'+v+'</text>').join('')+
+              '<polyline fill="none" stroke="#faf9f6" stroke-width="3" points="'+points.slice(0,8).join(' ')+'"/>'+
+              '<polyline fill="none" stroke="#ff784a" stroke-width="3" stroke-dasharray="7 5" points="'+points.slice(7).join(' ')+'"/>'+
+              all.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="'+(i<8?'#faf9f6':'#ff784a')+'"><title>Week '+(i+1)+' · '+v+' orders</title></circle>').join('')+
+              '<text x="44" y="184" fill="#faf9f6">Week 1</text><text x="510" y="184" text-anchor="end" fill="#ff9269">Week '+all.length+'</text></svg>'+
+              '<small>White shows past orders. Orange shows weekly estimates of '+future.join(', ')+'. This simple trend excludes promotions and seasonality.</small>';
+          }
+          product.onchange = horizon.onchange = draw;
+          draw();
+        }
+
+        function insights() {
+          show('Which channel brings buyers?', 'Compare a sample store’s traffic, purchases and conversion rates. The channel with the most visitors may have a lower purchase rate.',
+            '<div class="lab-controls">'+select('Device',['All devices','Mobile','Desktop'])+select('Rank by',['Conversion rate','Purchases','Visitors'])+'</div>'+result);
+          const [device, metric] = stage.querySelectorAll('select');
+          const rows = [['Search',1200,48,800,48],['Social',2600,52,400,18],['Email',500,35,300,12]];
+          function calculate() {
+            const m = metric.selectedIndex;
+            const stats = rows.map(([name,mv,mp,dv,dp])=>{
+              const visits = device.selectedIndex===0?mv+dv:device.selectedIndex===1?mv:dv;
+              const buys = device.selectedIndex===0?mp+dp:device.selectedIndex===1?mp:dp;
+              return {name,visits,buys,value:[100*buys/visits,buys,visits][m]};
+            }).sort((a,b)=>b.value-a.value);
+            find('.lab-result').innerHTML=stats.map(s=>'<div class="row">'+s.name+'<strong>'+(m?s.value.toLocaleString('en-US'):s.value.toFixed(2)+'%')+'</strong></div><small>'+s.buys+' purchases from '+s.visits+' visits</small><div class="lab-bar"><div style="width:'+100*s.value/stats[0].value+'%"></div></div>').join('')+
+              stats[0].name+' leads by '+metric.value.toLowerCase()+'. Compare campaign costs before moving your budget.';
+          }
+          device.onchange=metric.onchange=calculate;
+          calculate();
+        }
+
+        function chatbot() {
+          show('Give shoppers a quick answer', 'Try a rule-based chatbot with a sample store policy and one fictional order. Use MK104 instead of personal details.',
+            '<div class="lab-thread" role="log"></div><div class="lab-controls">'+['Track MK104','Returns','Shipping'].map(action).join('')+'</div><form class="lab-controls"><input aria-label="Question for sample store" maxlength="160" required placeholder="Ask about a store policy"><button class="btn outline">Ask</button></form>');
+          const thread = find('.lab-thread');
+          let tracking = false;
+          function say(text, user=false) {
+            const el = document.createElement('div');
+            el.textContent=text;
+            if(user) el.className='user';
+            thread.append(el);
+            thread.scrollTop=thread.scrollHeight;
+          }
+          say('Hi! I can check an order or explain shipping and returns.');
+          function answer(text) {
+            if(!text.trim()) return;
+            say(text,true);
+            let reply;
+            if(/\bmk104\b/i.test(text)) reply='MK104 has shipped. Your headphones are due on Friday.';
+            else if(/return|refund|exchange/i.test(text)) reply='Return unused items in the original packaging within 14 days of delivery. Keep your receipt for the refund.';
+            else if(/shipping|delivery|deliver|postage/i.test(text)&&!/track|where/i.test(text)) reply='Standard shipping takes 3–5 business days. Orders over $50 ship free. Other orders ship for $5.';
+            else if(tracking||/track|order|status|where/i.test(text)) {
+              reply=tracking?'Only MK104 is available in this demo.':'Which order? Enter MK104 to try tracking.';
+              tracking=true;
+              say(reply);return;
+            } else reply='I would pass that question to the store owner. Try shipping, returns or order tracking here.';
+            tracking=false;
+            say(reply);
+          }
+          stage.querySelectorAll('div button').forEach(b=>b.onclick=()=>answer(b.textContent));
+          find('form').onsubmit=e=>{e.preventDefault();answer(find('input').value);find('input').value=''};
+        }
+
+        function agent() {
+          show('Turn an enquiry into a next step', 'This simulated agent checks a brief against sample service prices and availability, then drafts a response for approval.',
+            select('Incoming enquiry',['Online store · $3,000 · 6 weeks','Business site · $350 · 4 weeks','Custom app · $4,000 · 1 week'])+action('Run agent')+'<div aria-live="polite"></div>');
+          const output = find('[aria-live]');
+          find('select').onchange=()=>output.replaceChildren();
+          find('button').onclick=()=>{
+            const [budget,weeks,price,time]=[[3000,6,1500,4],[350,4,500,2],[4000,1,2000,5]][find('select').selectedIndex];
+            const status=budget<price?'Review budget':weeks<time?'Review deadline':'Ready for discovery';
+            const draft=budget<price?'My business sites start at $500. Is there room to adjust your budget or narrow the scope?':weeks<time?'A full build would need at least five weeks in this scenario. Which feature matters most for the first release?':'Your budget and timeline look workable for an initial store. Can we discuss your catalogue and preferred payment provider?';
+            output.innerHTML='<div class="lab-result"><strong>'+status+'</strong><ol><li>Compare $'+budget+' with a $'+price+' starting price.</li><li>Check '+weeks+' requested week(s) against '+time+' weeks of work.</li></ol><label>Edit suggested reply<textarea rows="4" maxlength="600">'+draft+'</textarea></label>'+action('Approve demo draft')+'</div>';
+            output.querySelector('button').onclick=()=>{
+              const box=output.querySelector('textarea');
+              if(!box.value.trim()){box.focus();return}
+              box.readOnly=true;
+              output.querySelector('button').replaceWith('Draft approved in this simulation. No email sent.');
+            };
+          };
+        }
+
+        function workflow() {
+          show('Automate appointment requests', 'Connect an existing booking form to a calendar, CRM and reminders. Run both scenarios to see how a scheduling conflict is handled.',
+            '<div class="lab-controls">'+select('Requested slot',['Tuesday at 10 AM · available','Tuesday at 11 AM · taken'])+select('Reminder',['Email','SMS','None'])+'</div>'+action('Run workflow')+'<div aria-live="polite"></div>');
+          const [slot, reminder]=stage.querySelectorAll('select');
+          const out=find('[aria-live]');
+          slot.onchange=reminder.onchange=()=>out.replaceChildren();
+          find('button').onclick=()=>{
+            const taken=slot.selectedIndex===1;
+            const steps=['Read the sample booking form.',taken?'Calendar conflict detected. Keep the original appointment.':'Reserve Tuesday at 10 AM in the sample calendar.',taken?'Flag the CRM record for rescheduling.':'Update the CRM record to confirmed.',taken?'Draft an alternative for Tuesday at 10 AM. Hold reminders until confirmed.':'Prepare a confirmation. '+(reminder.value==='None'?'Skip the reminder.':'Schedule an '+reminder.value+' reminder for Monday at 10 AM.')];
+            out.innerHTML='<div class="lab-result"><strong>'+(taken?'Needs a new time':'Booking confirmed in demo')+'</strong><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol></div>';
+          };
+        }
+
+        const render=[forecast,insights,chatbot,agent,workflow];
+        function choose(i) {
+          tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+          render[i]();
+          document.getElementById('lab-enquire').onclick=()=>{
+            const notes=document.querySelector('#request textarea[name="notes"]');
+            const prompt='I’m interested in the '+tabs[i].firstChild.textContent.trim()+' demo for my website. ';
+            if(!notes.value.trim()||tabs.some(t=>notes.value==='I’m interested in the '+t.firstChild.textContent.trim()+' demo for my website. ')) notes.value=prompt;
+            start('Custom web app');
+          };
+        }
+        tabs.forEach((b,i)=>b.onclick=()=>choose(i));
+        choose(0);
+      })();
     </script>
   </body>
 </html>
