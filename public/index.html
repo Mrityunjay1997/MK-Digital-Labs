@@ -505,6 +505,18 @@
         .lab-menu small {font-size:13px}
         .lab-note {margin-top:12px}
       }
+      #about .founder-photo {
+        display: block;
+        width: min(100%, 296px);
+        height: auto;
+        margin-top: 24px;
+        border-radius: 22px;
+      }
+      #about .founder-copy { align-self: center; }
+      #about h3 { font-size: clamp(23px, 2.1vw, 32px); line-height: 1.18; letter-spacing: -.04em; }
+      @media (max-width: 810px) {
+        #about .founder-photo { width: min(72vw, 256px); }
+      }
     </style>
   </head>
   <body>
@@ -653,8 +665,11 @@
         </div>
       </section>
       <section id="about" class="split">
-        <h2>About the studio</h2>
         <div>
+          <h2>About the studio</h2>
+          <img class="founder-photo" src="founder.webp" alt="Illustrated portrait of Mrityunjay Kumar, founder of MK Digital Labs" width="720" height="720" loading="lazy" decoding="async" />
+        </div>
+        <div class="founder-copy">
           <h3>Mrityunjay Kumar, founder</h3>
           <p>
             I'm a software engineer based in Noida, India. I started MK Digital
