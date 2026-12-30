@@ -47,6 +47,14 @@ const fields = [
   "delivery",
   "email",
   "gmail",
+  "employment",
+  "mode",
+  "location",
+  "eligibility",
+  "posted",
+  "deadline",
+  "requirements",
+  "applyUrl",
 ];
 function normalize(row) {
   const r = Object.fromEntries(
@@ -68,6 +76,7 @@ function normalize(row) {
   )
     return null;
   if (r.url && !/^https:\/\/[^\s]+$/i.test(r.url)) return null;
+  if (r.applyUrl && !/^https:\/\/[^\s]+$/i.test(r.applyUrl)) return null;
   if (r.gmail && !/^[a-f0-9]{8,32}$/.test(r.gmail)) return null;
   return r;
 }
@@ -87,7 +96,11 @@ async function merge(db, batch) {
     for (const r of rows) {
       const old = all.get(r.id);
       if (old?.manual && batch.feed !== "manual") continue;
-      all.set(r.id, { ...r, manual: batch.feed === "manual" });
+      all.set(r.id, {
+        ...r,
+        date: batch.feed !== "manual" && old ? old.date : r.date,
+        manual: batch.feed === "manual",
+      });
     }
     data.rows = [...all.values()];
     data.sync[batch.feed] = new Date().toISOString();

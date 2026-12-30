@@ -7,23 +7,44 @@ const el = (tag, text = "", cls = "") => {
 };
 const tabs = {
   All: "Overview",
+  Daily: "Worldwide jobs",
+  Stats: "Job statistics",
   Lead: "Freelance projects",
   Mail: "Sent emails",
   LinkedIn: "LinkedIn jobs",
   Job: "Other jobs",
 };
-let tab = "All",
+let tab =
+    location.hash === "#jobs"
+      ? "Daily"
+      : location.hash === "#stats"
+        ? "Stats"
+        : "All",
   data = [],
   filtered = [],
   page = 0,
   current = null,
   timer;
+if (tab === "Daily") $("period").value = "7";
 function lock() {
   clearTimeout(timer);
   data = [];
   filtered = [];
   current = null;
   $("editor").close();
+  $("detail").close();
+  for (const key of [
+    "info",
+    "buttons",
+    "role",
+    "employer",
+    "graphs",
+    "region",
+    "mode",
+    "employment",
+    "detailError",
+  ])
+    $(key).replaceChildren();
   for (let k of [
     "records",
     "cards",
@@ -61,7 +82,13 @@ const run = (fn) => async (e) => {
   try {
     await fn();
   } catch (err) {
-    $($("editor").open ? "editError" : "error").textContent = err.message;
+    $(
+      $("editor").open
+        ? "editError"
+        : $("detail").open
+          ? "detailError"
+          : "error",
+    ).textContent = err.message;
   } finally {
     if (btn) btn.disabled = false;
   }
@@ -118,14 +145,273 @@ function badge(s, label = s) {
           : ""),
   );
 }
+const today = (ago = 0) =>
+  new Date(Date.now() + 19800000 - ago * 86400000).toISOString().slice(0, 10);
+const isJob = (r) =>
+  ["Job", "LinkedIn"].includes(r.kind) ||
+  (r.kind === "Lead" &&
+    r.status !== "Unverified" &&
+    r.source !== "Website form");
+function attribute(r, key) {
+  if (key === "employment" && r.kind === "Lead") return "Freelance";
+  if (key === "region")
+    return r.location || r.title.split(" · ")[1] || "Unspecified";
+  return r[key] || "Unspecified";
+}
+function opportunities() {
+  const map = new Map();
+  for (const r of data.filter(isJob)) {
+    const url = r.applyUrl || r.url;
+    let id = r.id;
+    if (url)
+      try {
+        const u = new URL(url);
+        u.hash = "";
+        for (const k of [...u.searchParams.keys()])
+          if (k.startsWith("utm_") || k === "gh_src") u.searchParams.delete(k);
+        id = u.href.replace(/\/$/, "");
+      } catch {}
+    const prev = map.get(id);
+    if (
+      !prev ||
+      (["New", "Review"].includes(prev.status) &&
+        !["New", "Review"].includes(r.status))
+    )
+      map.set(id, r);
+  }
+  return [...map.values()];
+}
+$("clear").onclick = () => {
+  for (let key of ["status", "mode", "employment", "region", "search"])
+    $(key).value = "";
+  $("period").value = "0";
+  page = 0;
+  draw();
+};
+function apply(r) {
+  const url = r.applyUrl || r.url;
+  const status = r.status.trim().toLowerCase();
+  let reason = "";
+  if (
+    ![
+      "new",
+      "review",
+      "saved",
+      "open",
+      "draft",
+      "pending",
+      "interested",
+    ].includes(status)
+  )
+    reason = r.status;
+  else if (r.deadline && r.deadline < today()) reason = "Deadline passed";
+  else if (!url) reason = "No application link";
+  else
+    try {
+      if (new URL(url).protocol !== "https:") reason = "Invalid link";
+    } catch {
+      reason = "Invalid link";
+    }
+  if (reason) return badge(reason);
+  const a = el("a", "Apply ↗", "apply");
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.setAttribute("aria-label", "Apply at " + r.company + " in a new tab");
+  a.title = new URL(url).hostname;
+  return a;
+}
+function listing(r) {
+  const wrap = el("article", "", "vacancy"),
+    b = el("button", "", "vacancyText");
+  const when =
+    r.date === today() ? "Today" : r.date === today(1) ? "Yesterday" : r.date;
+  b.append(el("small", when + "  /  " + r.company), el("strong", r.title));
+  const meta = [
+    attribute(r, "region"),
+    attribute(r, "employment"),
+    attribute(r, "mode"),
+    r.quote,
+  ].filter((s) => s && s !== "Unspecified");
+  b.append(el("span", meta.join("  ·  ") || r.source));
+  b.onclick = () => details(r);
+  let side = el("div", "", "actions"),
+    action = apply(r);
+  if (action.tagName === "A") side.append(badge(r.status));
+  const open = el("button", "Details");
+  open.onclick = () => details(r);
+  side.append(open, action);
+  wrap.append(b, side);
+  return wrap;
+}
+function details(r) {
+  $("employer").textContent = r.company + " · " + r.status;
+  $("role").textContent = r.title;
+  $("detailError").textContent = "";
+  const info = $("info"),
+    buttons = $("buttons");
+  info.replaceChildren();
+  buttons.replaceChildren();
+  const dl = el("dl");
+  for (const [name, val] of [
+    ["Found", r.date],
+    ["Source", r.source],
+    ["Location", attribute(r, "region")],
+    ["Work mode", attribute(r, "mode")],
+    ["Job type", attribute(r, "employment")],
+    ["Pay / quote", r.quote || "Not listed"],
+    ["Posted", r.posted],
+    ["Deadline", r.deadline],
+    ["Delivery", r.delivery],
+    ["Eligibility", r.eligibility],
+    ["Requirements", r.requirements],
+    ["Notes", r.notes],
+  ])
+    if (val) dl.append(el("dt", name), el("dd", val));
+  info.append(dl);
+  const a = apply(r);
+  if (a.tagName === "A") {
+    info.append(
+      el(
+        "p",
+        "Apply opens " +
+          a.title +
+          ". Complete the application there, then confirm it here.",
+        "detailNote",
+      ),
+    );
+    buttons.append(a);
+  }
+  if (
+    r.url &&
+    (a.tagName !== "A" || (r.applyUrl && r.applyUrl !== r.url)) &&
+    r.url.startsWith("https://")
+  ) {
+    const source = el("a", "Listing ↗");
+    source.href = r.url;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    buttons.append(source);
+  }
+  const change = el("button", "Edit entry");
+  change.onclick = () => {
+    $("detail").close();
+    edit(r);
+  };
+  buttons.append(change);
+  if (
+    [
+      "new",
+      "saved",
+      "review",
+      "pending",
+      "open",
+      "draft",
+      "interested",
+    ].includes(r.status.toLowerCase())
+  ) {
+    const done = el("button", "Mark applied");
+    done.onclick = run(async () => {
+      if (!confirm("Have you submitted this application to " + r.company + "?"))
+        return;
+      await api("save", { rows: [{ ...r, status: "Applied" }] });
+      $("detail").close();
+      await load();
+    });
+    buttons.append(done);
+  }
+  $("detail").showModal();
+}
+$("dismiss").onclick = () => $("detail").close();
+function graphs() {
+  const target = $("graphs");
+  target.replaceChildren();
+  if (!filtered.length) {
+    target.append(
+      el("p", "No jobs in this selection. Try a wider date range.", "empty"),
+    );
+    return;
+  }
+  const trend = el("section", "", "trend");
+  trend.append(
+    el("h2", "Daily discoveries"),
+    el(
+      "p",
+      "Jobs by date found, India time · most recent 14 days in this period",
+    ),
+  );
+  const cols = el("div", "", "columns");
+  const range = Math.min(14, Number($("period").value) || 14);
+  const series = Array.from({ length: range }, (_, i) =>
+    today(range - 1 - i),
+  ).map((d) => [d, filtered.filter((r) => r.date === d).length]);
+  const peak = Math.max(1, ...series.map((x) => x[1]));
+  for (const [day, n] of series) {
+    const col = el("div", "", "col"),
+      bar = el("i");
+    bar.style.height = (n / peak) * 95 + 2 + "px";
+    col.title = day + ": " + n;
+    col.append(el("b", n), bar, el("span", day.slice(8)));
+    cols.append(col);
+  }
+  trend.append(cols);
+  target.append(trend);
+  for (const [label, get] of [
+    ["Application status", (r) => r.status],
+    ["Work arrangement", (r) => attribute(r, "mode")],
+    ["Employment type", (r) => attribute(r, "employment")],
+    ["Top locations", (r) => attribute(r, "region")],
+    ["Sources", (r) => r.source || r.kind],
+  ]) {
+    const section = el("section"),
+      groups = new Map();
+    section.append(el("h2", label));
+    for (const r of filtered) groups.set(get(r), (groups.get(get(r)) || 0) + 1);
+    for (const [k, v] of [...groups].sort((a, b) => b[1] - a[1]).slice(0, 8)) {
+      let line = el("div", "", "statline"),
+        track = el("div", "", "track"),
+        fill = el("i");
+      fill.style.width = (v * 100) / filtered.length + "%";
+      track.append(fill);
+      line.append(el("span", k), track, el("b", v));
+      section.append(line);
+    }
+    target.append(section);
+  }
+}
+
 function draw() {
+  const board = ["Daily", "Stats"].includes(tab);
+  const statsOnly = tab === "Stats";
   $("title").textContent = tabs[tab];
-  $("sync").textContent = "MK DIGITAL LABS / REPORTS";
+  $("sync").textContent = board
+    ? "WORLDWIDE / DATE FOUND · IST"
+    : "MK DIGITAL LABS / REPORTS";
+  $("filters").hidden = !board;
+  $("graphs").hidden = !statsOnly;
+  if (!statsOnly) $("graphs").replaceChildren();
+  $("pages").hidden = $("records").hidden = statsOnly;
+  $("chart").hidden = board;
+  $("add").hidden = statsOnly;
   $("tabs").replaceChildren();
   for (let [k, v] of Object.entries(tabs)) {
     const b = el("button", v, k === tab ? "selected" : "");
     b.onclick = () => {
+      const retain = board && ["Daily", "Stats"].includes(k);
       tab = k;
+      history.replaceState(
+        null,
+        "",
+        location.pathname +
+          (k === "Daily" ? "#jobs" : k === "Stats" ? "#stats" : ""),
+      );
+      if (retain) {
+        page = 0;
+        draw();
+        return;
+      }
+      $("period").value = k === "Daily" ? "7" : "0";
+      for (let id of ["mode", "employment", "region"]) $(id).value = "";
       page = 0;
       $("status").value = "";
       $("search").value = "";
@@ -133,7 +419,27 @@ function draw() {
     };
     $("tabs").append(b);
   }
-  let rows = data.filter((r) => tab === "All" || r.kind === tab);
+  let rows = board
+    ? opportunities()
+    : data.filter((r) => tab === "All" || r.kind === tab);
+  if (board) {
+    for (const [id, label] of [
+      ["employment", "All types"],
+      ["mode", "All work modes"],
+      ["region", "All locations"],
+    ]) {
+      const node = $(id),
+        last = node.value;
+      node.replaceChildren(
+        new Option(label, ""),
+        ...[...new Set(rows.map((r) => attribute(r, id)))]
+          .sort()
+          .map((v) => new Option(v, v)),
+      );
+      node.value = last;
+      if (node.selectedIndex < 0) node.selectedIndex = 0;
+    }
+  }
   const previous = $("status").value;
   $("status").replaceChildren(
     new Option("All statuses", ""),
@@ -150,11 +456,15 @@ function draw() {
   const query = $("search").value.toLowerCase().trim();
   filtered = rows.filter(
     (r) =>
-      (!days || r.date >= since) &&
+      (!days || (r.date >= since && r.date <= today())) &&
+      (!board ||
+        ["mode", "employment", "region"].every(
+          (id) => !$(id).value || attribute(r, id) === $(id).value,
+        )) &&
       (!$("status").value || r.status === $("status").value) &&
       Object.values(r).join(" ").toLowerCase().includes(query),
   );
-  let counts = {},
+  let counts = Object.create(null),
     kinds = {};
   for (let r of filtered) {
     counts[r.status] = (counts[r.status] || 0) + 1;
@@ -188,6 +498,17 @@ function draw() {
               Applied: counts.Applied,
               Interview: counts.Interview,
             };
+  if (board)
+    stats = {
+      "Jobs found": filtered.length,
+      "New today": filtered.filter((r) => r.date === today()).length,
+      Remote: filtered.filter((r) => attribute(r, "mode") === "Remote").length,
+      "Applied or beyond": filtered.filter((r) =>
+        ["applied", "interview", "offer", "hired"].includes(
+          r.status.toLowerCase(),
+        ),
+      ).length,
+    };
   $("cards").replaceChildren(
     ...Object.entries(stats).map(([k, v]) => {
       let c = el("div", k, "card");
@@ -200,10 +521,15 @@ function draw() {
   );
   const box = $("records");
   box.replaceChildren();
+  $("export").disabled = !filtered.length;
+  if (statsOnly) {
+    graphs();
+    return;
+  }
   const top = el("div", "", "row top");
   for (let t of ["Date", "Company & subject", "Source", "Status", ""])
     top.append(el("span", t));
-  box.append(top);
+  if (!board) box.append(top);
   if (!filtered.length)
     box.append(
       el(
@@ -216,6 +542,10 @@ function draw() {
     );
   page = Math.min(page, Math.max(0, Math.ceil(filtered.length / 12) - 1));
   for (const r of filtered.slice(page * 12, page * 12 + 12)) {
+    if (board) {
+      box.append(listing(r));
+      continue;
+    }
     let b = el("button", "", "row"),
       c = el("span");
     c.append(el("b", r.company), el("em", r.title));
@@ -226,7 +556,7 @@ function draw() {
       badge(r.status),
       el("span", "↗"),
     );
-    b.onclick = () => edit(r);
+    b.onclick = () => (isJob(r) ? details(r) : edit(r));
     box.append(b);
   }
   $("count").textContent = filtered.length
@@ -241,7 +571,7 @@ function draw() {
   $("next").disabled = (page + 1) * 12 >= filtered.length;
   $("export").disabled = !filtered.length;
 }
-for (let k of ["search", "period", "status"])
+for (let k of ["search", "period", "status", "region", "mode", "employment"])
   $(k).oninput = () => {
     page = 0;
     draw();
@@ -265,6 +595,14 @@ const labels = {
   quote: "Quote or salary",
   delivery: "Delivery or deadline",
   url: "Source URL (HTTPS)",
+  employment: "Employment type",
+  mode: "Work arrangement",
+  location: "Location",
+  eligibility: "Work rights or sponsorship",
+  posted: "Date posted",
+  deadline: "Closing date",
+  applyUrl: "Application URL (HTTPS)",
+  requirements: "Requirements",
   notes: "Notes and next action",
 };
 function edit(r) {
@@ -277,15 +615,57 @@ function edit(r) {
     let l = el(
       "label",
       label,
-      ["title", "notes", "url"].includes(key) ? "wide" : "",
+      ["title", "notes", "url", "applyUrl", "requirements"].includes(key)
+        ? "wide"
+        : "",
     );
     let f = el(
       key === "kind" ? "select" : key === "notes" ? "textarea" : "input",
     );
     if (key === "kind")
-      for (let k of Object.keys(tabs).slice(1)) f.add(new Option(tabs[k], k));
+      for (let k of ["Lead", "Mail", "LinkedIn", "Job"])
+        f.add(new Option(tabs[k], k));
     else if (key === "notes") f.rows = 4;
-    else f.type = ["date", "email", "url"].includes(key) ? key : "text";
+    else
+      f.type = ["date", "posted", "deadline"].includes(key)
+        ? "date"
+        : key === "applyUrl"
+          ? "url"
+          : ["email", "url"].includes(key)
+            ? key
+            : "text";
+    if (["mode", "employment"].includes(key)) {
+      f = el("select");
+      f.add(new Option("Unspecified", ""));
+      for (const v of new Set(
+        [
+          ...(key === "mode"
+            ? ["Remote", "On-site", "Hybrid"]
+            : [
+                "Full-time",
+                "Part-time",
+                "Freelance",
+                "Contract",
+                "Internship",
+              ]),
+          r[key],
+        ].filter(Boolean),
+      ))
+        f.add(new Option(v, v));
+    }
+    if (
+      [
+        "employment",
+        "mode",
+        "location",
+        "eligibility",
+        "posted",
+        "deadline",
+        "applyUrl",
+        "requirements",
+      ].includes(key)
+    )
+      l.classList.add("jobOnly");
     f.name = key;
     f.required = ["date", "company", "status", "title"].includes(key);
     f.value = r[key] || "";
@@ -309,12 +689,18 @@ function edit(r) {
     a.rel = "noopener noreferrer";
     $("links").append(a, " ");
   }
+  const kind = $("entry").elements.kind;
+  kind.onchange = () =>
+    document
+      .querySelectorAll(".jobOnly")
+      .forEach((l) => (l.hidden = kind.value === "Mail"));
+  kind.onchange();
   $("editor").showModal();
 }
 $("close").onclick = () => $("editor").close();
 $("add").onclick = () =>
   edit({
-    kind: tab === "All" ? "Lead" : tab,
+    kind: tab === "All" ? "Lead" : tab === "Daily" ? "Job" : tab,
     date: new Date(Date.now() + 19800000).toISOString().slice(0, 10),
     status: tab === "Mail" ? "Sent" : "New",
   });

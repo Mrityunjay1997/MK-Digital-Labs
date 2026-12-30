@@ -78,13 +78,21 @@
             /><select id="status" aria-label="Status"></select
             ><select id="period" aria-label="Report period">
               <option value="0">All dates</option>
+              <option value="1">Today (IST)</option>
               <option value="7">Last 7 days</option>
               <option value="30">Last 30 days</option></select
             ><button id="export">Export CSV ↓</button>
           </div>
+          <div id="filters" hidden>
+            <select id="mode" aria-label="Work arrangement"></select
+            ><select id="employment" aria-label="Employment type"></select
+            ><select id="region" aria-label="Location"></select
+            ><button id="clear">Clear filters</button>
+          </div>
           <div id="chart"></div>
+          <div id="graphs" hidden></div>
           <div id="records"></div>
-          <div class="bottom">
+          <div id="pages" class="bottom">
             <span id="count"></span><button id="previous">Previous</button
             ><button id="next">Next</button>
           </div>
@@ -100,6 +108,16 @@
         </p>
       </section>
       <p id="error" role="alert"></p>
+      <dialog id="detail" aria-labelledby="role">
+        <div class="heading">
+          <small id="employer"></small
+          ><button id="dismiss" aria-label="Close details">×</button>
+        </div>
+        <h2 id="role"></h2>
+        <div id="info"></div>
+        <div class="actions" id="buttons"></div>
+        <p id="detailError" role="alert"></p>
+      </dialog>
       <dialog id="editor">
         <form id="entry">
           <div class="heading">

@@ -86,6 +86,32 @@ test("owner login, session, sync verification, edit protection and logout", asyn
   assert.equal((await post({ ...batch, rows: [] }, "", proof)).status, 403);
   assert.equal((await post(batch, "", proof)).status, 200);
   assert.equal((await post(batch, "", proof)).status, 409);
+  const enriched = {
+    ...row,
+    date: "2026-12-31",
+    mode: "Remote",
+    employment: "Full-time",
+    applyUrl: "https://example.org/apply",
+  };
+  assert.equal(
+    (await post({ ...batch, action: "import", rows: [enriched] }, session))
+      .status,
+    200,
+  );
+  const result = (await (await post({ action: "load" }, session)).json())
+    .rows[0];
+  assert.equal(result.date, row.date);
+  assert.equal(result.mode, "Remote");
+  assert.equal(result.applyUrl, enriched.applyUrl);
+  assert.equal(
+    (
+      await post(
+        { action: "save", rows: [{ ...row, applyUrl: "javascript:1" }] },
+        session,
+      )
+    ).status,
+    400,
+  );
   const save = { action: "save", rows: [{ ...row, status: "Applied" }] };
   assert.equal((await post(save)).status, 401);
   assert.equal((await post(save, session)).status, 200);
