@@ -1,5 +1,5 @@
 import { getStore } from "@netlify/blobs";
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, randomBytes, verify } from "node:crypto";
 
 const origin = "https://mk-digital-labs.netlify.app";
 const hash = (s) => createHash("sha256").update(s).digest("hex");
@@ -92,12 +92,12 @@ async function merge(db, batch) {
     data.rows = [...all.values()];
     data.sync[batch.feed] = new Date().toISOString();
     if (await save(db, "records", data, prev))
-      return reply({ ok: true, count: rows.length });
+      return reply({ ok: true, count: rows.length, stored: data.rows.length });
   }
   return fail("Concurrent change. Retry.", 409);
 }
-// The reporting branch holds only the SHA-256 digest of a randomly salted upload.
-// Never publish the body, salt or customer details. Each upload is accepted once.
+// Only a newly generated public key is registered for each feed.
+// Private reports go directly to this production endpoint over HTTPS.
 async function sync(db, raw, b, request) {
   if (
     !["clients", "jobs"].includes(b.feed) ||
@@ -106,13 +106,12 @@ async function sync(db, raw, b, request) {
     Math.abs(Date.now() - b.time) > 3600000
   )
     return fail("Invalid batch", 403);
-  const digest = hash(raw);
-  if (request.headers.get("X-MK-Proof") !== digest)
-    return fail("Invalid proof", 403);
+  const sig = request.headers.get("X-MK-Signature") || "";
+  if (!/^[a-zA-Z0-9_-]{86}$/.test(sig)) return fail("Invalid signature", 403);
   const res = await fetch(
     "https://api.github.com/repos/Mrityunjay1997/MK-Digital-Labs/contents/" +
       b.feed +
-      ".sha256?ref=report-proofs",
+      ".pem?ref=report-proofs",
     {
       headers: {
         Accept: "application/vnd.github.raw+json",
@@ -122,8 +121,16 @@ async function sync(db, raw, b, request) {
       signal: AbortSignal.timeout(6000),
     },
   );
-  if (!res.ok || (await res.text()).trim() !== digest)
-    return fail("Proof unavailable", 403);
+  if (
+    !res.ok ||
+    !verify(
+      null,
+      Buffer.from(raw),
+      await res.text(),
+      Buffer.from(sig, "base64url"),
+    )
+  )
+    return fail("Report signature rejected", 403);
   const key = "latest-" + b.feed,
     prev = await read(db, key);
   if (

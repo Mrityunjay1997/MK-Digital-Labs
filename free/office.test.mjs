@@ -1,6 +1,6 @@
 import { handle } from "../netlify/functions/office.mjs";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
+import { generateKeyPairSync, sign } from "node:crypto";
 import test from "node:test";
 const origin = "https://mk-digital-labs.netlify.app";
 const values = new Map();
@@ -35,9 +35,11 @@ const post = (body, cookie = "", headers = {}) =>
     { RESEND_FROM: "test", RESEND_API_KEY: "test" },
   );
 test("owner login, session, sync verification, edit protection and logout", async (t) => {
-  let code, digest;
+  let code;
+  const { privateKey, publicKey } = generateKeyPairSync("ed25519");
+  const pem = publicKey.export({ type: "spki", format: "pem" });
   t.mock.method(globalThis, "fetch", async (url, opts) => {
-    if (url.startsWith("https://api.github.com/")) return new Response(digest);
+    if (url.startsWith("https://api.github.com/")) return new Response(pem);
     const email = JSON.parse(opts.body);
     assert.deepEqual(email.to, ["krmrityunjay13@gmail.com"]);
     code = email.text.match(/[a-f0-9]{16}/)[0];
@@ -74,8 +76,14 @@ test("owner login, session, sync verification, edit protection and logout", asyn
     rows: [row],
   };
   assert.equal((await post(batch)).status, 403);
-  digest = createHash("sha256").update(JSON.stringify(batch)).digest("hex");
-  const proof = { "X-MK-Proof": digest };
+  const proof = {
+    "X-MK-Signature": sign(
+      null,
+      Buffer.from(JSON.stringify(batch)),
+      privateKey,
+    ).toString("base64url"),
+  };
+  assert.equal((await post({ ...batch, rows: [] }, "", proof)).status, 403);
   assert.equal((await post(batch, "", proof)).status, 200);
   assert.equal((await post(batch, "", proof)).status, 409);
   const save = { action: "save", rows: [{ ...row, status: "Applied" }] };
