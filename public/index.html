@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>MK Digital Labs | Website Design & Development</title>
+    <title>MK Digital Labs | Websites, Mobile Apps &amp; AI Automation</title>
     <meta
       name="description"
-      content="Independent web design and development studio in Noida, India. Explore interactive demos of websites, machine learning, analytics, chatbots and workflow automation."
+      content="Explore interactive web and mobile apps, AI assistants, booking systems, SaaS dashboards, logistics tools and DevOps projects by Mrityunjay Kumar in Noida, India."
     />
     <style>
       * {
@@ -518,6 +518,8 @@
         #about .founder-photo { width: min(72vw, 256px); }
       }
     </style>
+  <link rel="stylesheet" href="studio.css">
+    <script src="studio.js" defer></script>
   </head>
   <body>
     <header>
@@ -529,7 +531,7 @@
         >Digital Labs</a
       >
       <nav>
-        <a href="#work">Work</a><a href="#automation">AI &amp; automation</a><a href="#services">Services</a
+        <a href="#work">Projects</a><a href="#automation">AI lab</a><a href="#services">Services</a
         ><a href="#about">About</a>
       </nav>
       <button class="btn" data-start>Start a project</button
@@ -537,28 +539,49 @@
     </header>
     <main>
       <section class="hero">
-        <div>
-          <div class="label">
-            <span class="star">✳</span> Independent web studio
-          </div>
-          <h1>
-            Websites that<br /><em>stand out<i>.</i></em>
-          </h1>
-          <p>
-            I build websites, online stores and web apps, and add AI tools and automation to existing sites.
-          </p>
+        <div class="pitch">
+          <div class="label"><span class="dot"></span> Independent software studio</div>
+          <h1>Websites, apps<br />&amp; <em>AI automation.</em></h1>
+          <p>I build web and mobile products that let customers book, pay and get support while your team spends less time on manual work.</p>
           <div class="actions">
-            <button class="btn orange" data-start>Start a project</button
-            ><a class="btn outline" href="#work">View work</a>
+            <button class="btn orange" data-start>Start a project <span aria-hidden="true">→</span></button>
+            <a class="btn outline" href="#work">Explore demos ↓</a>
           </div>
+          <a class="byline" href="#about"><img src="founder.webp" alt="" width="37" height="37"><span>Built by <b>Mrityunjay Kumar</b><br>Based in India · Working worldwide</span></a>
         </div>
-        <div class="art"><img src="knot.webp" alt="" /></div>
+        <div class="showreel">
+          <div class="aura"></div>
+          <button class="browser" id="suite" aria-label="Try the Palm Haven hotel booking demo">
+            <span class="chrome"><span>● ● ●</span><span>▣ &nbsp; Palm Haven &nbsp; / &nbsp; Stays</span><span>＋</span></span>
+            <span class="resort">
+              <span class="resortNav"><b>PALM HAVEN</b><span>Suites　 Dining　 Spa</span><span>Reserve ↗</span></span>
+              <span class="resortCopy">A quieter<br>kind of luxury.</span>
+              <span class="resortBtn">Explore suites　→</span>
+              <span class="dates"><span>Check in<strong>12 Jun</strong></span><span>Check out<strong>15 Jun</strong></span><span>Guests<strong>2 adults</strong></span><b>Check availability</b></span>
+            </span>
+          </button>
+          <button class="device" id="ride" aria-label="Try the cab booking app demo">
+            <span class="phoneTop">9:41 <b></b> ▮▮ ◒</span>
+            <span class="street"><svg viewBox="0 0 180 206" aria-hidden="true">
+              <path fill="#cde3c4" d="M0 43L55 26L74 84L13 112ZM130 125L180 107V176L153 183Z"/>
+              <path d="M-20 190Q70 113 86 141T203 95" stroke="#b5daeb" stroke-width="18" fill="none"/>
+              <g fill="none" stroke="white" stroke-width="5"><path d="M-10 141L103 78L200 51M10 12L67 182M50 0L119 206M122 0L135 66L180 155M0 63L180 9M0 193L180 126"/><path stroke-width="2" d="M13 104L174 40M83 0L150 202M-4 84L190 23M2 169L180 92M166 0L195 74M-13 22L64 7"/></g>
+              <g fill="#667369" font-size="8"><text x="17" y="74">Park</text><text x="114" y="113">Marina</text><text x="13" y="172">Pier</text></g>
+              <path d="M51 139L43 111L104 77L132 69L125 40" stroke="#20231f" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="51" cy="139" r="6" fill="#181815" stroke="white" stroke-width="3"/><circle cx="125" cy="40" r="9" fill="#ff5926" stroke="white" stroke-width="3"/>
+              <g transform="translate(78 92) rotate(-29)"><rect x="-12" y="-6" width="24" height="12" rx="4" fill="#ff5926" stroke="#fff"/><rect x="-7" y="-4" width="13" height="8" rx="2" fill="#30302d"/></g>
+            </svg></span>
+            <span class="rideBox"><strong>Your ride</strong><span>●　Palm Haven Resort</span><span>◉　Airport Terminal 2</span><b>Book ride　·　$24</b></span>
+          </button>
+          <div class="alert"><span>✓</span><div><b>Booking confirmed</b><br>Guest itinerary sent</div></div>
+          <div class="heroCaption">Try either screen　/　Interactive demos</div>
+        </div>
       </section>
       <section id="work">
-        <div class="row">
-          <h2>Selected work</h2>
-          <small>12 interactive concepts</small>
-        </div>
+        <div class="eyeline">01　/　Project gallery</div>
+        <div class="row workintro"><h2>Try a product<i>.</i></h2><p>Explore a working concept, change the inputs and see how it fits your business. All demos use sample data.</p></div>
+        <div id="portfolio"><div id="categories" role="group" aria-label="Filter projects"></div><div id="projects"></div><button id="expand" class="btn outline" aria-expanded="false">More projects</button></div>
+        <div id="sites">
+        <div class="row"><h3>Industry websites</h3><small>12 interactive concepts</small></div>
         <div class="grid">
           <button class="tile" onclick="demo(0)">
             <span class="pic"
@@ -587,9 +610,10 @@
         >
           Show all 12 website demos
         </button>
+        </div>
       </section>
       <section id="automation" aria-labelledby="lab-title">
-        <h2 id="lab-title">AI &amp; automation<i>.</i></h2>
+        <div class="eyeline">02　/　Interactive lab</div><h2 id="lab-title">AI &amp; automation<i>.</i></h2>
         <p class="lab-intro">See what you could add to your existing website. Try a forecast, ask a store assistant a question or run a booking workflow.</p>
         <div class="lab-layout">
           <div>
@@ -611,7 +635,7 @@
       </section>
       <section class="split" id="services">
         <div>
-          <h2>Services</h2>
+          <div class="eyeline">03　/　Services</div><h2>What I build<i>.</i></h2>
           <p style="margin-top: 16px">
             Starting prices in USD. We confirm the scope and quote before work
             begins.
@@ -653,6 +677,16 @@
             <a class="link" href="#automation">Try the interactive demos</a>
           </details>
           <details>
+            <summary>Mobile apps &amp; payments</summary>
+            <p>I build customer and operator apps with booking, tracking, notifications and payment provider integrations. We’ll agree on platforms, checkout requirements and store release plans before development.</p>
+            <button class="link" data-start="Custom web app" data-topic="mobile apps and payments">Plan a mobile app</button>
+          </details>
+          <details>
+            <summary>Cloud, servers &amp; DevOps</summary>
+            <p>I set up container deployments, automated test and release pipelines, monitoring, backups and rollback plans. You get a handover guide and a breakdown of ongoing infrastructure costs.</p>
+            <button class="link" data-start="Help me decide" data-topic="cloud deployment and DevOps">Discuss infrastructure</button>
+          </details>
+          <details>
             <summary>Website care</summary>
             <p>
               From $75 per month for routine updates, uptime checks and small
@@ -666,7 +700,7 @@
       </section>
       <section id="about" class="split">
         <div>
-          <h2>About the studio</h2>
+          <div class="eyeline">04　/　The studio</div><h2>Who you’ll work with<i>.</i></h2>
           <img class="founder-photo" src="founder.webp" alt="Illustrated portrait of Mrityunjay Kumar, founder of MK Digital Labs" width="720" height="720" loading="lazy" decoding="async" />
         </div>
         <div class="founder-copy">
@@ -677,7 +711,7 @@
             and ongoing support.
           </p>
           <p>
-            We start with the action you want visitors to take. You review a
+            I’ve built web and mobile apps for cab and hotel bookings, payments, job search, logistics, social platforms and warehouse operations. My backend work includes Python, FastAPI, PostgreSQL, cloud deployments and AI integrations.</p><p>We start with the action you want visitors to take. You review a
             working prototype before I build the full site, test it on mobile
             and walk you through the handover.
           </p>
@@ -686,7 +720,9 @@
           >
         </div>
       </section>
+      <section class="finale"><h2>What would you like<br>to build<i>?</i></h2><div><p>Tell me who will use it, what they need to do and your ideal launch date. I’ll suggest a first release, timeline and quote.</p><button class="btn orange" data-start>Tell me about your project →</button></div></section>
     </main>
+    <dialog id="product" aria-labelledby="project-title"><button class="close" aria-label="Close project" onclick="this.parentNode.close()">×</button><div id="project-body"></div></dialog>
     <footer>
       <strong>MK Digital Labs</strong
       ><a href="mailto:krmrityunjay13@gmail.com">krmrityunjay13@gmail.com</a
@@ -727,7 +763,7 @@
             maxlength="900"
             rows="4"
             required
-            placeholder="What should the site do? Include your budget and launch date if known."
+            placeholder="What should your product do? Include your budget and launch date if known."
           ></textarea></label
         ><label
           >Optional 30-minute call in your local time<select name="meeting">
@@ -756,7 +792,7 @@
         box-shadow: 0 3px 15px #0002;
       "
     >
-      <span style="color: #ff5926; margin-right: 8px">✳</span> Ask MK
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="5"/><path d="M12 3v3M8 11v2M16 11v2M10 16h4M1 12h2M21 12h2"/></svg> Ask MK
     </button>
     <dialog id="assistant" aria-label="Ask MK">
       <button class="close" aria-label="Close" onclick="assistant.close()">
@@ -1056,7 +1092,7 @@
       demos.forEach(([brand, industry], n) => {
         const b = document.createElement("button");
         b.className = "tile";
-        b.hidden = true;
+        b.hidden = n !== 0;
         b.innerHTML =
           '<span class="pic"><img loading="lazy" src="work' +
           (n + 2) +
@@ -1267,9 +1303,9 @@
         more.setAttribute("aria-expanded", open);
         more.textContent = open ? "Show fewer demos" : "Show all 12 website demos";
         Array.from(grid.children)
-          .slice(2)
+          .slice(3)
           .forEach((b) => (b.hidden = !open));
-        if (!open) document.getElementById("work").scrollIntoView();
+        if (!open) document.getElementById("sites").scrollIntoView();
       };
     </script>
     <script>
@@ -1404,8 +1440,8 @@
           document.getElementById('lab-enquire').onclick=()=>{
             const notes=document.querySelector('#request textarea[name="notes"]');
             const prompt='I’m interested in the '+tabs[i].firstChild.textContent.trim()+' demo for my website. ';
-            if(!notes.value.trim()||tabs.some(t=>notes.value==='I’m interested in the '+t.firstChild.textContent.trim()+' demo for my website. ')) notes.value=prompt;
-            start('Custom web app');
+            if(!notes.value.trim()||notes.value===notes.dataset.draft||tabs.some(t=>notes.value==='I’m interested in the '+t.firstChild.textContent.trim()+' demo for my website. ')) notes.value=prompt;
+            if(notes.value===prompt) notes.dataset.draft=prompt; start('Custom web app');
           };
         }
         tabs.forEach((b,i)=>b.onclick=()=>choose(i));

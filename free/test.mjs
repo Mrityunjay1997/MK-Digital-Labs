@@ -131,3 +131,31 @@ assert.equal(
 console.log(
   "Free build, 12 demos, form capture, duplicate handling, calendar link, admin authorization, SQLite updates and AI fallback passed",
 );
+
+const studio = dom();
+studio.HTMLElement.prototype.scrollIntoView = () => {};
+studio.eval(read("studio.js"));
+studio.expand.click();
+const cards = studio.document.querySelectorAll(".case");
+assert.equal(cards.length, 22);
+for (const card of cards) {
+  card.click();
+  assert(studio.product.open);
+  studio.runDemo.click();
+  assert(studio.out.querySelector("button"));
+  assert.doesNotMatch(studio.out.textContent, /undefined|NaN/);
+  studio.out.querySelector("button").click();
+  assert(studio.brief.open);
+  assert(studio.document.querySelector("#request textarea").value.includes(card.querySelector(".row strong").textContent));
+  studio.brief.close();
+}
+studio.document.querySelector("#request textarea").value="Keep my custom brief";
+studio.ride.click();
+studio.outlineProject.click();
+assert.equal(studio.document.querySelector("#request textarea").value,"Keep my custom brief");
+studio.brief.close();
+studio.suite.click();
+assert(studio.example.open);
+assert(studio.sample.querySelector(".scope"));
+studio.example.close();
+console.log("22 product demos, personalised enquiries and both hero previews passed");

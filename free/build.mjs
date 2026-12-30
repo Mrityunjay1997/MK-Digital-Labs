@@ -59,8 +59,8 @@ html = html
     "</head>",
     `
 <link rel="canonical" href="${url}"><meta property="og:url" content="${url}">
-<meta property="og:title" content="MK Digital Labs | Web design and development">
-<meta property="og:description" content="Explore 12 interactive website concepts and request a custom quote.">
+<meta property="og:title" content="MK Digital Labs | Websites, mobile apps and AI automation">
+<meta property="og:description" content="Try web and mobile apps, AI workflows and cloud tools. Request a custom quote.">
 <meta property="og:image" content="${url}work0.webp"><meta property="og:type" content="website">
 ${GOOGLE_SITE_VERIFICATION ? '<meta name="google-site-verification" content="' + GOOGLE_SITE_VERIFICATION + '">' : ""}
 <script type="application/ld+json">${JSON.stringify(schema)}</script>

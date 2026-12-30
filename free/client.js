@@ -47,6 +47,18 @@ projectForm.onsubmit = async (e) => {
 function guide(question) {
   const entries = [
     [
+      /\b(ai|ml|chatbots?|agents?|automation|forecast|machine learning)\b/i,
+      "Try the AI lab for sales forecasts and support demos. I can connect a workflow to your website or CRM. What should happen automatically, and what needs a person's approval?",
+    ],
+    [
+      /devops|server|cloud|deploy|pipeline|monitoring/i,
+      "Explore Release Room and Pulse Monitor under Cloud & DevOps. I can help with deployments, backups and alerts. What are you hosting today?",
+    ],
+    [
+      /mobile|android|ios|cab|warehouse|logistics|payment|saas|booking/i,
+      "I build booking, payment and tracking tools for web and mobile. Try a demo in Projects, then select Build something similar. Which platform do you want to launch first?",
+    ],
+    [
       /shop|store|commerce|cart|sell/i,
       "Online stores start at $1,500. How many products will you sell?",
     ],
