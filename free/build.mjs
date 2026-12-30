@@ -95,7 +95,8 @@ swap(
   "function demo(shop)",
   read("free/client.js", "utf8").replace("__AI__", String(Boolean(api))) + "\n",
 );
-write("dist/index.html", html);
+cpSync("free/office", "dist/admin", { recursive: true });
+write("dist/index.html", html.replace("</footer>", '<a href="/admin/" rel="nofollow">Admin</a></footer>'));
 write(
   "dist/thanks.html",
   `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Enquiry | MK Digital Labs</title><body style="font:18px Arial;margin:10%"><h1>Thanks for getting in touch.</h1><p>We’ll follow up by email.</p>${link}<p><a href="/">Back to MK Digital Labs</a></p></body></html>`,
@@ -122,6 +123,6 @@ if (api) {
   write("dist/admin.html", dashboard);
   write(
     "dist/_redirects",
-    "/api/* " + api + "/api/:splat 200!\n/admin /admin.html 200\n",
+    "/api/* " + api + "/api/:splat 200!\n/crm /admin.html 200\n",
   );
 }

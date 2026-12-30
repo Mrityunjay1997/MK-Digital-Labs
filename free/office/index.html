@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Owner dashboard · MK Digital Labs</title>
+    <link rel="stylesheet" href="/admin/office.css" />
+    <script defer src="/admin/office.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand"><b>MK</b> Digital Labs</a
+      ><span>OWNER WORKSPACE</span><button hidden id="exit">Sign out</button>
+    </header>
+    <main>
+      <section hidden id="login">
+        <div class="art">
+          <svg viewBox="0 0 360 270" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M0 236H360M0 194H360M0 152H360M0 110H360M0 68H360M0 26H360"
+                opacity=".18"
+              />
+              <path
+                d="M10 229L95 148L156 180L253 77L296 99L350 31 M301 31H350V80"
+                stroke-width="10"
+              />
+            </g>
+            <circle cx="95" cy="148" r="12" />
+            <circle cx="156" cy="180" r="12" />
+            <circle cx="253" cy="77" r="12" /></svg
+          ><strong>Opportunities<br />& outreach.</strong>
+        </div>
+        <div class="access">
+          <small>PRIVATE ACCESS</small>
+          <h1>Owner sign-in</h1>
+          <p>
+            Review freelance projects, sent emails and job applications in one
+            place.
+          </p>
+          <button class="primary" id="send">Email my sign-in code →</button>
+          <form id="verify" hidden>
+            <label
+              >One-time code<input
+                id="code"
+                autocomplete="one-time-code"
+                required
+                maxlength="16" /></label
+            ><button class="primary">Sign in →</button>
+          </form>
+          <p id="notice" role="status">
+            Codes go to the registered owner only.
+          </p>
+        </div>
+      </section>
+      <section hidden id="workspace">
+        <nav id="tabs"></nav>
+        <div class="heading">
+          <div>
+            <small id="sync"></small>
+            <h1 id="title"></h1>
+          </div>
+          <div class="actions">
+            <button id="refresh">Refresh</button
+            ><button id="add" class="primary">+ Add entry</button>
+          </div>
+        </div>
+        <div id="cards"></div>
+        <section class="panel">
+          <div class="toolbar">
+            <input
+              id="search"
+              type="search"
+              placeholder="Search company, role or notes"
+              aria-label="Search"
+            /><select id="status" aria-label="Status"></select
+            ><select id="period" aria-label="Report period">
+              <option value="0">All dates</option>
+              <option value="7">Last 7 days</option>
+              <option value="30">Last 30 days</option></select
+            ><button id="export">Export CSV ↓</button>
+          </div>
+          <div id="chart"></div>
+          <div id="records"></div>
+          <div class="bottom">
+            <span id="count"></span><button id="previous">Previous</button
+            ><button id="next">Next</button>
+          </div>
+        </section>
+        <div class="bottom">
+          <span id="feeds"></span><button id="upload">Import report</button
+          ><input hidden type="file" id="file" accept=".json" />
+        </div>
+        <p class="hint">
+          Dates show when a job was found or an email was sent. Select a row to
+          see details. Gmail links open the original thread. Manual edits are
+          preserved on refresh.
+        </p>
+      </section>
+      <p id="error" role="alert"></p>
+      <dialog id="editor">
+        <form id="entry">
+          <div class="heading">
+            <h2 id="editTitle">Entry</h2>
+            <button type="button" id="close" aria-label="Close">×</button>
+          </div>
+          <div id="fields"></div>
+          <div class="bottom">
+            <div id="links"></div>
+            <button class="primary">Save changes</button>
+          </div>
+          <p role="alert" id="editError"></p>
+        </form>
+      </dialog>
+    </main>
+  </body>
+</html>
